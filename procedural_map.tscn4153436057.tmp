@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfrxe5y703srp"]
+
+[ext_resource type="Script" uid="uid://poclysc6f2xj" path="res://procedural_map.gd" id="1_d86oo"]
+
+[node name="ProceduralMap" type="Node2D"]
+script = ExtResource("1_d86oo")
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(29, 29, 9, 6, 5, 13, 33, 23, 24, 2, 15, 33, 13, 3, 3, 23, 20, 1, 72, 25, 3, 35, -1, 1, 50, 1, 22, 27)

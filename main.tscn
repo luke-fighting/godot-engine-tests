@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://bng4o8tvvfs84"]
+
+[ext_resource type="Shader" uid="uid://wlpj2p367bge" path="res://main.gdshader" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cjeusvf23x1kq" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c25j51feb3vrd" path="res://karte-orc-stadt.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://dq5yt8qfbx7r0" path="res://frame.png" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cfrxe5y703srp" path="res://procedural_map.tscn" id="6_7mycd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_0xm2m")
+shader_parameter/is_active = true
+shader_parameter/glitch_chance = 0.2
+shader_parameter/glitch_speed = 7.0
+shader_parameter/slice_density = 14.0
+shader_parameter/slice_strength = 0.38
+shader_parameter/shake_strength = 0.02
+shader_parameter/chroma_offset = 0.016
+shader_parameter/noise_strength = 0.2
+shader_parameter/color_flash_strength = 0.4
+shader_parameter/scanline_strength = 0.18
+shader_parameter/local_warp_strength = 0.14
+shader_parameter/flip_chance = 0.15
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_h2yge")
+offset_right = 2560.0
+offset_bottom = 1440.0
+texture = ExtResource("2_0xm2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer"]
+offset_left = -54.999996
+offset_top = -65.0
+offset_right = 3422.0
+offset_bottom = 2009.0
+scale = Vector2(0.8175923, 0.7593019)
+texture = ExtResource("5_lquwl")
+
+[node name="ProceduralMap" parent="." instance=ExtResource("6_7mycd")]

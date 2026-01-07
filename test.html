@@ -1,0 +1,7 @@
+<canvas id=c width=300 height=300 style="background:linear-gradient(red,yellow,blue);image-rendering:pixelated;"></canvas>
+<script>
+const ctx=document.getElementById('c').getContext('2d');
+const img=new Image();
+img.src='https://user-gen-media-assets.s3.amazonaws.com/seedream_images/401782de-a0a8-4eee-8668-01111e4ffa21.png'; // Baum
+img.onload=()=>ctx.drawImage(img,100,100);
+</script>
