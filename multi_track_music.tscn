@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://gf2kmtp2w658"]
+
+[ext_resource type="Script" uid="uid://b0h04ydxl30fh" path="res://multi_track_music.gd" id="1_nu2sr"]
+[ext_resource type="AudioStream" uid="uid://dyk82fcscuh6v" path="res://tracks/test_multitrack - 1.9 - Bass 4th.wav" id="2_qrmre"]
+[ext_resource type="AudioStream" uid="uid://crk4fvg7pjc0w" path="res://tracks/test_multitrack - 2.9 - Bass 8th.wav" id="3_ioioj"]
+[ext_resource type="AudioStream" uid="uid://cce3swthq5wgu" path="res://tracks/test_multitrack - 3.9 - Synthesizer 16th.wav" id="4_4ipnh"]
+[ext_resource type="AudioStream" uid="uid://dl1fjb0amdqry" path="res://tracks/test_multitrack - 4.9 - Drumkit slow.wav" id="5_n0d2u"]
+[ext_resource type="AudioStream" uid="uid://b6a0btxy6a4ap" path="res://tracks/test_multitrack - 8.9 - Drumkit fast.wav" id="6_j3blq"]
+[ext_resource type="AudioStream" uid="uid://cornbbol4micl" path="res://tracks/test_multitrack - 9.9 - Drumkit faster.wav" id="7_uk71t"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_nu2sr")
+
+[node name="music" type="Node" parent="."]
+
+[node name="slow" type="AudioStreamPlayer2D" parent="music"]
+stream = ExtResource("2_qrmre")
+
+[node name="fast" type="AudioStreamPlayer2D" parent="music"]
+stream = ExtResource("3_ioioj")
+
+[node name="faster" type="AudioStreamPlayer2D" parent="music"]
+stream = ExtResource("4_4ipnh")
+
+[node name="drums" type="Node" parent="."]
+
+[node name="slow" type="AudioStreamPlayer2D" parent="drums"]
+stream = ExtResource("5_n0d2u")
+
+[node name="fast" type="AudioStreamPlayer2D" parent="drums"]
+stream = ExtResource("6_j3blq")
+
+[node name="faster" type="AudioStreamPlayer2D" parent="drums"]
+stream = ExtResource("7_uk71t")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 8.0
+autostart = true
+
+[connection signal="finished" from="music/slow" to="." method="_on_slow_finished"]
+[connection signal="finished" from="music/fast" to="." method="_on_fast_finished"]
+[connection signal="finished" from="music/faster" to="." method="_on_faster_finished"]
+[connection signal="finished" from="drums/slow" to="." method="_on_slow_finished"]
+[connection signal="finished" from="drums/fast" to="." method="_on_fast_finished"]
+[connection signal="finished" from="drums/faster" to="." method="_on_faster_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

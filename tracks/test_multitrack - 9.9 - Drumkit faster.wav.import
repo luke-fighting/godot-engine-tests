@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cornbbol4micl"
+path="res://.godot/imported/test_multitrack - 9.9 - Drumkit faster.wav-112129963c2111fb6096723b5153a240.sample"
+
+[deps]
+
+source_file="res://tracks/test_multitrack - 9.9 - Drumkit faster.wav"
+dest_files=["res://.godot/imported/test_multitrack - 9.9 - Drumkit faster.wav-112129963c2111fb6096723b5153a240.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

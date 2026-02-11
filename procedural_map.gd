@@ -6,28 +6,41 @@ var _start_beacon_index: int = 0
 var _end_beacon_index: int
  
 func _gen_stars() -> void:
-	_star_count = (next_random(25) + 10)
-	_end_beacon_index = _star_count - 1
+	_star_count = (next_random(40) + 10)
+	#_star_count = 50
+	_start_beacon_index = next_random(10)
+	_end_beacon_index = next_random(_star_count - 10) + 10
+	print(str(_star_count))
 	var _positions: Array[Vector2] = []
 	for i in _star_count:
-		var line2d: Line2D = $Line2D.duplicate()
+		var line2d: Line2D = $SVC/SV/Line2D.duplicate()
 		#start and end beacon
-		if i == 0 or i == _end_beacon_index:
+		if i == _start_beacon_index or i == _end_beacon_index:
 			line2d.width = 20
-		var _position = _next_position_2()
-		if i == 0:
+		var _position = _next_position()
+		if i == _start_beacon_index:
+			_position = _next_position()
+		else:
 			_position = _next_position()
 		
 		#expect a minimum range each ship can fulfill
-		while _is_too_close(_positions, _position, 100) or _is_too_far(_positions, _position, 200):
-			_position = _next_position_2()
+		var _ikki = 0
+		while _is_too_close(_positions, _position, 50) or _is_too_far(_positions, _position, 200):
+			_ikki += 1
+			if _ikki % 100000 == 0:
+				print(str(i) + " - " + str(_position))
+			if i == _start_beacon_index:
+				_position = _next_position()
+			else:
+				_position = _next_position()
 		_positions.append(_position)
 		line2d.position = _position
-		add_child(line2d)
+		$SVC/SV.add_child(line2d)
 		line2d.show()
+	print(str(_positions.size()) + "/" + str(_star_count) + " generated")
 
 	for i in 13:
-		var line2d: Line2D = $Line2D.duplicate() 
+		var line2d: Line2D = $SVC/SV/Line2D.duplicate() 
 		var _position = _next_position_2()
 		var _counter = 20
 		while _is_too_close(_positions, _position, 300) and _counter > 0:
@@ -35,9 +48,9 @@ func _gen_stars() -> void:
 			_position = _next_position_2()
 		_positions.append(_position)
 		line2d.position = _position
-		add_child(line2d)
+		$SVC/SV.add_child(line2d)
 		line2d.show()
-
+	print(str(_star_count + 13) + "/" + str(_positions.size()) + " generated")
 	_generated_beacons = _positions
 
 func _next_position_2() -> Vector2:
@@ -66,22 +79,28 @@ func _is_too_close(_positions: Array[Vector2], _position: Vector2, _distance: in
 	return false
 
 @warning_ignore("integer_division")
-var _initial_seed = absi(123)#randi() + 100
-var current_speudo_random = _initial_seed
+var _initial_seed = absi(randi()) + 100
+var current_speudo_random: int = _initial_seed
 var _iterations = 0
 
 func _ready() -> void:
+	#current_speudo_random = 2473142514
+	#seed 852090194
+	var _seed: int = 2249729834
+	current_speudo_random = _seed
+
+	print("seed " + str(current_speudo_random))
 	_gen_stars()
 	somth()
 
 func next_random(values: int) -> int:
 	if current_speudo_random > 2000000000:
-		current_speudo_random /= 300
-	var modulo = 100
+		current_speudo_random = int(current_speudo_random / 133.1313131316 - 1)
+	var modulo: int = 100
 	if values > 0:
 		modulo = values
-	var result = current_speudo_random % modulo
-	current_speudo_random = abs(current_speudo_random + int(result * 1.41 + 1))
+	var result = (current_speudo_random % modulo)
+	current_speudo_random = abs(current_speudo_random * 13.1313131361 - 1)
 	return result
 
 var _source_vector: Vector2
@@ -119,7 +138,7 @@ func somth() -> void:
 		_string += "\n"
 	print(_string)
 	
-	$Node2D.path = _shortest_path
+	$SVC/SV/Node2D.path = _shortest_path
 
 func _cumulated_distance(_vectors: Array[Vector2]) -> int:
 	var _distance_sum = 0
@@ -141,7 +160,11 @@ func _recursive(_target: Vector2, _current_path: Array[Vector2], _range: int, _d
 			if abs(_vector_it.distance_to(_current_path[_current_path.size() - 1])) <= _range:
 				var _new_path = _current_path.duplicate(true)
 				_new_path.append(_vector_it)
-				if _vector_it.is_equal_approx(_target):
+				if _new_path.size() > 10:
+					pass
+				elif _vector_it.is_equal_approx(_target):
 					_paths.append(_new_path)
+					#print("path " + str(_paths.size()))
+					print(str(_new_path))
 				else:
 					_recursive(_target, _new_path, _range, _depth - 1)

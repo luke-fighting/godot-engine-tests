@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cfrxe5y703srp"]
+
+[ext_resource type="Script" uid="uid://poclysc6f2xj" path="res://procedural_map.gd" id="1_d86oo"]
+[ext_resource type="Script" uid="uid://byv01k2hhpbf0" path="res://node_2d.gd" id="2_5txvg"]
+[ext_resource type="Script" uid="uid://dg6lbnn11y4fn" path="res://camera_2d.gd" id="3_3i6c4"]
+
+[node name="ProceduralMap" type="Node2D"]
+script = ExtResource("1_d86oo")
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+scale = Vector2(1.5, 1.5)
+points = PackedVector2Array(16.666668, 0, 16.666668, 15.333334, 0, 15.333334, 0, 0, 16.666668, 0)
+width = 1.0
+
+[node name="Node2D" type="Node2D" parent="."]
+script = ExtResource("2_5txvg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(1280, 720)
+script = ExtResource("3_3i6c4")

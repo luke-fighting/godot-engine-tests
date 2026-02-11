@@ -35,9 +35,9 @@ func _unhandled_input(event):
 	if event.is_action_pressed("zoom_in"):
 		# Inside a given class, we need to either write `self._zoom_level = ...` or explicitly
 		# call the setter function to use it.
-		_set_zoom_level(_zoom_level - zoom_factor)
-	if event.is_action_pressed("zoom_out"):
 		_set_zoom_level(_zoom_level + zoom_factor)
+	if event.is_action_pressed("zoom_out"):
+		_set_zoom_level(_zoom_level - zoom_factor)
 
 func _process(_delta: float) -> void:
 	

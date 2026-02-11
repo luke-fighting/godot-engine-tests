@@ -25,6 +25,7 @@ shader_parameter/flip_chance = 0.15
 script = ExtResource("1_h2yge")
 
 [node name="TextureRect" type="TextureRect" parent="."]
+visible = false
 material = SubResource("ShaderMaterial_h2yge")
 offset_right = 2560.0
 offset_bottom = 1440.0
@@ -32,6 +33,7 @@ texture = ExtResource("2_0xm2m")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 0
+visible = false
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer"]
 offset_left = -54.999996

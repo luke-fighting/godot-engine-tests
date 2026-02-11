@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cohvar48jbol7"
+path="res://.godot/imported/test_multitrack - 5.9 - Drumkit each 2nd 8th hh.wav-9103f5756cdcdda75e220251ad0148bc.sample"
+
+[deps]
+
+source_file="res://tracks/test_multitrack - 5.9 - Drumkit each 2nd 8th hh.wav"
+dest_files=["res://.godot/imported/test_multitrack - 5.9 - Drumkit each 2nd 8th hh.wav-9103f5756cdcdda75e220251ad0148bc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

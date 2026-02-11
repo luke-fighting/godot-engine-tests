@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3 uid="uid://du14owbepttn7"]
+
+[ext_resource type="Script" uid="uid://bgvht8470bmhi" path="res://multi_music.gd" id="1_3vvia"]
+[ext_resource type="AudioStream" uid="uid://dyk82fcscuh6v" path="res://tracks/test_multitrack - 1.9 - Bass 4th.wav" id="2_icy41"]
+[ext_resource type="AudioStream" uid="uid://crk4fvg7pjc0w" path="res://tracks/test_multitrack - 2.9 - Bass 8th.wav" id="3_03g5f"]
+[ext_resource type="AudioStream" uid="uid://cce3swthq5wgu" path="res://tracks/test_multitrack - 3.9 - Synthesizer 16th.wav" id="4_u36q1"]
+[ext_resource type="AudioStream" uid="uid://dl1fjb0amdqry" path="res://tracks/test_multitrack - 4.9 - Drumkit slow.wav" id="5_37epf"]
+[ext_resource type="AudioStream" uid="uid://b6a0btxy6a4ap" path="res://tracks/test_multitrack - 8.9 - Drumkit fast.wav" id="6_lga55"]
+[ext_resource type="AudioStream" uid="uid://cornbbol4micl" path="res://tracks/test_multitrack - 9.9 - Drumkit faster.wav" id="7_80qs6"]
+
+[node name="MusicSystem" type="Node"]
+script = ExtResource("1_3vvia")
+
+[node name="Music_Slow" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_icy41")
+
+[node name="Music_Fast" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_03g5f")
+
+[node name="Music_Faster" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_u36q1")
+
+[node name="Drums_Slow" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_37epf")
+
+[node name="Drums_Fast" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_lga55")
+
+[node name="Drums_Faster" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_80qs6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
